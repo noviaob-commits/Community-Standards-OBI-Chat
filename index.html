@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Community & Safety Standards – OBI Chat</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #0d0f14;
+      --surface:   #13161e;
+      --border:    #1e2330;
+      --accent:    #4f8ef7;
+      --accent2:   #7c5cfc;
+      --text:      #e8eaf0;
+      --muted:     #7b82a0;
+      --pill-bg:   #1a1f2e;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      line-height: 1.8;
+      min-height: 100vh;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, #0d0f14 0%, #111627 60%, #0d0f14 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 72px 24px 60px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 70% 60% at 50% 0%, rgba(79,142,247,.13) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .logo-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--pill-bg);
+      border: 1px solid var(--border);
+      border-radius: 40px;
+      padding: 8px 18px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      margin-bottom: 32px;
+      letter-spacing: .04em;
+    }
+    .logo-badge span {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+      box-shadow: 0 0 8px var(--accent);
+    }
+    .hero h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(32px, 6vw, 56px);
+      font-weight: 700;
+      letter-spacing: -.02em;
+      line-height: 1.1;
+      background: linear-gradient(120deg, #e8eaf0 30%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 16px;
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    .updated-tag {
+      display: inline-block;
+      margin-top: 24px;
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--pill-bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 12px;
+    }
+
+    /* ── LAYOUT ── */
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 56px 24px 80px;
+    }
+
+    /* ── SECTION ── */
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px 40px;
+      margin-bottom: 20px;
+      position: relative;
+      transition: border-color .2s;
+    }
+    .section:hover { border-color: #2a3050; }
+
+    .section-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .section h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 16px;
+      letter-spacing: -.01em;
+    }
+    .section p {
+      color: #a8adc4;
+      margin-bottom: 12px;
+    }
+    .section p:last-child { margin-bottom: 0; }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 12px 0;
+    }
+    ul li {
+      color: #a8adc4;
+      padding: 7px 0 7px 28px;
+      position: relative;
+      border-bottom: 1px solid var(--border);
+    }
+    ul li:last-child { border-bottom: none; }
+    ul li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+    }
+
+    strong { color: var(--text); font-weight: 500; }
+
+    /* ── HIGHLIGHT CARD ── */
+    .highlight {
+      background: linear-gradient(135deg, rgba(239,68,68,.08), rgba(124,92,252,.08));
+      border: 1px solid rgba(239,68,68,.2);
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-top: 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .highlight-icon {
+      font-size: 20px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .highlight p { margin: 0; color: #fecaca; font-size: 14px; }
+
+    /* ── CONTACT CARD ── */
+    .contact-card {
+      background: linear-gradient(135deg, rgba(79,142,247,.06), rgba(124,92,252,.06));
+      border: 1px solid rgba(79,142,247,.18);
+      border-radius: 16px;
+      padding: 36px 40px;
+      text-align: center;
+      margin-top: 32px;
+    }
+    .contact-card h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 22px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .contact-card p { color: var(--muted); margin-bottom: 20px; }
+    .email-link {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #fff;
+      text-decoration: none;
+      padding: 12px 28px;
+      border-radius: 10px;
+      font-weight: 500;
+      font-size: 14px;
+      letter-spacing: .02em;
+      transition: opacity .2s, transform .15s;
+    }
+    .email-link:hover { opacity: .88; transform: translateY(-1px); }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 32px 24px;
+      color: var(--muted);
+      font-size: 13px;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 600px) {
+      .section { padding: 24px 20px; }
+      .contact-card { padding: 28px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="logo-badge"><span></span> OBI Chat</div>
+    <h1>Community & Safety Standards</h1>
+    <p>Our commitment to creating a safe, respectful environment, including strict policies against child sexual abuse and exploitation (CSAE).</p>
+    <div class="updated-tag">Last updated: July 14, 2026</div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="container">
+
+    <div class="section">
+      <div class="section-num">01</div>
+      <h2>Zero Tolerance for CSAE</h2>
+      <p>OBI Chat has a <strong>zero-tolerance policy</strong> for any form of child sexual abuse and exploitation (CSAE). This includes:</p>
+      <ul>
+        <li>Any content depicting or describing child sexual abuse</li>
+        <li>Any grooming, solicitation, or attempted contact with minors for sexual purposes</li>
+        <li>Any sharing or distribution of child sexual abuse material (CSAM)</li>
+        <li>Any behavior that endangers or exploits children in any way</li>
+      </ul>
+      <div class="highlight">
+        <div class="highlight-icon">🚨</div>
+        <p>We will immediately report any suspected CSAE to the appropriate law enforcement authorities and permanently ban any user involved.</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-num">02</div>
+      <h2>Age Restriction</h2>
+      <p>OBI Chat is strictly for users <strong>13 years of age or older</strong>. We do not knowingly allow children under 13 to use our service.</p>
+      <ul>
+        <li>Users must be at least 13 years old to create an account</li>
+        <li>We may request age verification if we have concerns about a user's age</li>
+        <li>Accounts found to belong to children under 13 will be immediately deleted</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <div class="section-num">03</div>
+      <h2>Content Moderation</h2>
+      <p>We actively moderate our platform to enforce these standards:</p>
+      <ul>
+        <li>Users can report any inappropriate content or behavior using our in-app reporting tools</li>
+        <li>All reports are reviewed promptly by our moderation team</li>
+        <li>We reserve the right to remove any content or suspend/ban any user at our sole discretion</li>
+        <li>We cooperate fully with law enforcement requests regarding CSAE</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <div class="section-num">04</div>
+      <h2>How to Report</h2>
+      <p>If you encounter any content or behavior that violates these standards, please report it immediately:</p>
+      <ul>
+        <li>Use the in-app reporting feature in chat rooms and direct messages</li>
+        <li>Contact us directly via email at <a href="mailto:noviaob@gmail.com" style="color: var(--accent); text-decoration: underline;">noviaob@gmail.com</a></li>
+        <li>Include as much detail as possible (screenshots, usernames, timestamps) to help us investigate</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <div class="section-num">05</div>
+      <h2>Prohibited Conduct</h2>
+      <p>In addition to CSAE, the following conduct is strictly prohibited:</p>
+      <ul>
+        <li>Harassment, bullying, or threats of any kind</li>
+        <li>Sharing or distributing illegal content</li>
+        <li>Impersonation of others</li>
+        <li>Spam or unsolicited commercial content</li>
+        <li>Any activity that violates applicable laws or regulations</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <div class="section-num">06</div>
+      <h2>Changes to These Standards</h2>
+      <p>We may update these Community & Safety Standards from time to time. Any significant changes will be reflected by updating the date at the top of this page. Continued use of OBI Chat after changes constitutes your acceptance of the updated standards.</p>
+    </div>
+
+    <!-- CONTACT -->
+    <div class="contact-card">
+      <h2>Report a Concern</h2>
+      <p>If you encounter any content that violates our safety standards, please report it immediately.</p>
+      <a href="mailto:noviaob@gmail.com" class="email-link">noviaob@gmail.com</a>
+    </div>
+
+  </div>
+
+  <footer>
+    © 2026 OBI Chat · All rights reserved
+  </footer>
+
+</body>
+</html>
